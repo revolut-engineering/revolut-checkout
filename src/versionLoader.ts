@@ -34,8 +34,8 @@ export function RevolutPaymentsVersionLoader(
     })
     .catch(() => {
       pendingTimestamp = null
-      loadedVersion = ''
-      return loadedVersion
+      // A network failure is a fallback for this call, not a cached version.
+      return ''
     })
 }
 
