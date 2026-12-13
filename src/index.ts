@@ -37,3 +37,10 @@ export {
   getRevolutPaySuccessURLParam,
   getRevolutPayFailureURLParam,
 } from './helpers'
+
+export {
+  observeCheckout,
+  CheckoutLifecycleEvent,
+  CheckoutInitializer,
+  ObservedCheckout,
+} from './lifecycleDiagnostics'
