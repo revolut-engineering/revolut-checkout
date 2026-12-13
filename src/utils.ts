@@ -20,15 +20,28 @@ export function loadScript({ src, id, name }: ScriptParams) {
   script.async = true
 
   const promise = new Promise<void>((resolve, reject) => {
+    let settled = false
+
+    function cleanup() {
+      // The host may already have detached or moved this script.
+      if (script.parentNode) {
+        script.parentNode.removeChild(script)
+      }
+    }
+
     function handleError(reason: string) {
-      document.head.removeChild(script)
+      if (settled) return
+      settled = true
+      cleanup()
       delete pendingScripts[src]
 
       reject(new Error(`'${name}' failed to load: ${reason}`))
     }
 
     function handleLoad() {
-      document.head.removeChild(script)
+      if (settled) return
+      settled = true
+      cleanup()
       resolve()
     }
 
